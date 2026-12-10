@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Gamja+Flower&display=swap');
 
@@ -18,15 +19,20 @@
     max-width: 1100px;
     position: relative;
     margin-top: 20px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   .tab-buttons {
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     padding: 0 10px;
     gap: 15px;
     position: relative;
-    z-index: 10; 
+    z-index: 10;
   }
 
   .tab-button {
@@ -42,7 +48,7 @@
     border-radius: 12px 12px 0 0;
     text-align: center;
     line-height: 1.2;
-    margin-bottom: -3px; 
+    margin-bottom: -3px;
     position: relative;
     transition: 0.3s;
   }
@@ -50,14 +56,14 @@
   .tab-button.active {
     background-color: #f3f8ff;
     color: #000;
-    border-bottom-color: #f3f8ff; 
+    border-bottom-color: #f3f8ff;
     z-index: 11;
   }
 
   .menu-board {
     background-color: #f3f8ff;
     border: 3px solid #000;
-    padding: 10px; 
+    padding: 10px;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
     text-align: center;
     height: auto;
@@ -67,30 +73,57 @@
     z-index: 5;
   }
 
-  /* 그림 위 여백을 10px 더 추가하여 25px로 설정했습니다 */
   .image-top-caption {
-    margin-bottom: 25px; 
+    margin-bottom: 25px;
     font-size: 24px;
     font-weight: bold;
     color: #181818;
     line-height: 1.3;
   }
 
-  .tab-image {
+  .menu-sheet {
     width: 100%;
     max-width: 1000px;
-    height: auto;
-    aspect-ratio: 1000 / 600; 
-    object-fit: cover;
-    border-radius: 8px;
-    border: none;
-    display: block;
     margin: 0 auto;
     background-color: #ffffff;
+    border-radius: 8px;
+    padding: 18px 24px;
+    box-sizing: border-box;
+  }
+
+  .dance-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: 0 32px;
+    text-align: left;
+  }
+
+  .dance-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dance-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    line-height: 1.35;
+    color: #181818;
+  }
+
+  .dance-ko {
+    font-weight: bold;
+  }
+
+  .dance-en {
+    font-weight: normal;
   }
 
   .image-bottom-caption {
-    margin-top: 5px; 
+    margin-top: 12px;
     font-size: 20px;
     font-weight: bold;
     color: #181818;
@@ -101,8 +134,15 @@
   .tab-content.active { display: block; }
 
   @keyframes fadeEffect {
-    from {opacity: 0;}
-    to {opacity: 1;}
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .dance-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 </style>
 </head>
@@ -116,44 +156,15 @@
   </div>
 
   <div class="menu-board">
-    <div id="sexy" class="tab-content active">
-      <div class="image-top-caption">!Toon : 15000원 &ensp; gift : 6 &ensp; bit : 1000 &emsp; &emsp; [Only] : seoi's Made reaction</div>
-      <img src="https://i.postimg.cc/d3n4rtqy/segsimenyupan.png" alt="Sexy Menu" class="tab-image">
-      <div class="image-bottom-caption">BIKINI dance &ensp; : &ensp; !Toon 25000원 &ensp; gift 8 &ensp; bit 1500
-<br>Out Song Medley 12m &ensp; : &ensp; !Toon 50000원 &ensp; gift 16 &ensp; bit 3000</div>
-    </div>
-
-    <div id="cute" class="tab-content">
-      <div class="image-top-caption">!Toon : 10000원 &ensp; gift : 5 &ensp; bit : 900 &emsp; &emsp; [FX] : Cam Effects with reaction</div>
-      <img src="https://i.postimg.cc/tJD2WCXd/kyutimenyupan.png" alt="Cute Menu" class="tab-image">
-      <div class="image-bottom-caption">BIKINI dance &ensp; : &ensp; !Toon 25000원 &ensp; gift 8 &ensp; bit 1500
-<br>Out Song Medley 12m &ensp; : &ensp; !Toon 50000원 &ensp; gift 16 &ensp; bit 3000</div>
-    </div>
-
-    <div id="kpop" class="tab-content">
-      <div class="image-top-caption">!Toon : 10000원 &ensp; gift : 5 &ensp; bit : 900 &emsp; &emsp; [FX] : Cam Effects with reaction</div>
-      <img src="https://i.postimg.cc/C5JmkLFH/keipabmoglog6.png" alt="Kpop Menu" class="tab-image">
-      <div class="image-bottom-caption">BIKINI dance &ensp; : &ensp; !Toon 25000원 &ensp; gift 8 &ensp; bit 1500
-<br>Out Song Medley 12m &ensp; : &ensp; !Toon 50000원 &ensp; gift 16 &ensp; bit 3000</div>
-    </div>
+    <div id="sexy" class="tab-content active"></div>
+    <div id="cute" class="tab-content"></div>
+    <div id="kpop" class="tab-content"></div>
   </div>
 </div>
 
-<script>
-function openTab(evt, tabName) {
-  var i, tabcontent, tablinks;
-  tabcontent = document.getElementsByClassName("tab-content");
-  for (i = 0; i < tabcontent.length; i++) {
-    tabcontent[i].classList.remove("active");
-  }
-  tablinks = document.getElementsByClassName("tab-button");
-  for (i = 0; i < tablinks.length; i++) {
-    tablinks[i].classList.remove("active");
-  }
-  document.getElementById(tabName).classList.add("active");
-  evt.currentTarget.classList.add("active");
-}
-</script>
-
+<script src="./js/sexy.js"></script>
+<script src="./js/cute.js"></script>
+<script src="./js/kpop.js"></script>
+<script src="./js/menu-render.js"></script>
 </body>
 </html>
