@@ -1,0 +1,40 @@
+window.DANCE_MENUS = window.DANCE_MENUS || {};
+
+window.DANCE_MENUS.cute = {
+  topCaption: "!Toon : 10000원 &ensp; gift : 5 &ensp; bit : 900 &emsp; &emsp; [FX] : Cam Effects with reaction",
+  bottomCaption: "BIKINI dance &ensp; : &ensp; !Toon 25000원 &ensp; gift 8 &ensp; bit 1500<br>Out Song Medley 12m &ensp; : &ensp; !Toon 50000원 &ensp; gift 16 &ensp; bit 3000",
+  cols: 3,
+  items: [
+    { ko: "[FX]제로투", en: "Zerotwo" },
+    { ko: "[FX]솜사탕", en: "Cottoncandy" },
+    { ko: "[FX]귀여워서미안", en: "Cutesorry" },
+    { ko: "띵띵땅땅", en: "TingTingTangTang" },
+    { ko: "홍박사님을아세요", en: "Dr.Hong" },
+    { ko: "할말이없네", en: "Nohorse" },
+    { ko: "버터컵", en: "Butter Cup" },
+    { ko: "삐끼삐끼", en: "PeekPeek" },
+    { ko: "옥지얌빵빵아", en: "okzi bbangbbang" },
+    { ko: "범블비X2", en: "BumblebeeX2" },
+    { ko: "나만없어냥", en: "Noget cat" },
+    { ko: "이머전시", en: "Emergency" },
+    { ko: "우마우마", en: "OO,OAOA" },
+    { ko: "티모송", en: "Teemo" },
+    { ko: "심뽀찜뽀", en: "Simple dimp" },
+    { ko: "우치다", en: "UCHIDA" },
+    { ko: "홀드업", en: "Hold Up" },
+    { ko: "1,2,3 냥", en: "1,2,3 Meow" },
+    { ko: "비유어캣", en: "Beyourcat" },
+    { ko: "필링", en: "UWU" },
+    { ko: "헤비머신건", en: "Machine gun" },
+    { ko: "피리송", en: "Pipe out" },
+    { ko: "토카토카", en: "TocaToca" },
+    { ko: "토끼에요", en: "Im rabbit" },
+    { ko: "사쿠란보", en: "Sakuranbo" },
+    { ko: "마라탕후루", en: "Malatanghulu" },
+    { ko: "간바레", en: "Ganbare" },
+    { ko: "샤넬", en: "Chanel" },
+    { ko: "노 바티당", en: "No batidão" },
+    { ko: "키티캣", en: "Kitty Kat" },
+    { ko: "원자폭탄", en: "Atomic Bomb" }
+  ]
+};
